@@ -1,2 +1,124 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | Aqs Digital</title><meta name="description" content="Contact Aqs Digital to discuss SEO audits, keyword research, on-page SEO and website growth."><link rel="stylesheet" href="assets/css/style.css"></head><body><div id="site-header"></div><main><section class="pagehero wrap"><div class="crumb">HOME / CONTACT</div><div class="eyebrow">Start a conversation</div><h1>Tell me what<br><em>you want to improve.</em></h1><p>Have a website, a search visibility challenge or an SEO project in mind? Share a few details to start the conversation.</p></section><section class="section"><div class="wrap split"><div><div class="eyebrow">Enquiries</div><h2>A clear first step.</h2><p>Use the form to prepare an enquiry. Before publishing, connect it to your preferred email or a form service so submissions reach you.</p><div class="notice">Setup note: replace the placeholder email in the form script with your real business email before going live.</div></div><form class="form" id="contactForm"><div class="field"><label for="name">Your name</label><input id="name" required placeholder="Name"></div><div class="field"><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div><div class="field"><label for="website">Website (optional)</label><input id="website" placeholder="https://"></div><div class="field"><label for="service">What do you need help with?</label><select id="service"><option>SEO audit</option><option>Keyword research</option><option>On-page SEO</option><option>Technical SEO</option><option>SEO content strategy</option><option>Not sure yet</option></select></div><div class="field"><label for="message">A little about your goals</label><textarea id="message" required placeholder="Tell me about your website and what you'd like to improve..."></textarea></div><button class="btn" type="submit">Prepare enquiry ↗</button><p id="formMsg" class="notice" style="display:none"></p></form></div></section><script>document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const email='aqsamustaf2244@gmail.com';const subject=encodeURIComponent('SEO enquiry from '+document.getElementById('name').value);const body=encodeURIComponent('Name: '+document.getElementById('name').value+'\nEmail: '+document.getElementById('email').value+'\nWebsite: '+document.getElementById('website').value+'\nService: '+document.getElementById('service').value+'\n\n'+document.getElementById('message').value);if(email==='aqsamustafa2244@gmail.com'){const m=document.getElementById('formMsg');m.style.display='block';m.textContent='The form layout is ready. Add your email address in contact.html to enable email submission.';}else{location.href='mailto:'+email+'?subject='+subject+'&body='+body;}});</script></main><div id="site-footer"></div><script src="assets/js/main.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Aqs Digital</title>
+  <meta name="description" content="Contact Aqs Digital to discuss SEO audits, keyword research, on-page SEO and website growth.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="pagehero wrap">
+      <div class="crumb">HOME / CONTACT</div>
+      <div class="eyebrow">Start a conversation</div>
+      <h1>Tell me what<br><em>you want to improve.</em></h1>
+      <p>Have a website, a search visibility challenge or an SEO project in mind? Share a few details to start the conversation.</p>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+
+        <div>
+          <div class="eyebrow">Enquiries</div>
+          <h2>A clear first step.</h2>
+          <p>Share your goals and website details. I'll get back to you as soon as possible.</p>
+        </div>
+
+        <form class="form" id="contactForm"
+          action="https://formspree.io/f/mqpbqqkn"
+          method="POST">
+
+          <input type="hidden" name="_subject" value="New SEO enquiry - Aqs Digital">
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" required placeholder="Name">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="website">Website (optional)</label>
+            <input id="website" name="website" placeholder="https://">
+          </div>
+
+          <div class="field">
+            <label for="service">What do you need help with?</label>
+            <select id="service" name="service">
+              <option>SEO audit</option>
+              <option>Keyword research</option>
+              <option>On-page SEO</option>
+              <option>Technical SEO</option>
+              <option>SEO content strategy</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">A little about your goals</label>
+            <textarea id="message" name="message" required placeholder="Tell me about your website and what you'd like to improve..."></textarea>
+          </div>
+
+          <button class="btn" id="submitBtn" type="submit">
+            Send Enquiry ↗
+          </button>
+
+          <p id="formMsg" class="notice" style="display:none" role="status"></p>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const message = document.getElementById('formMsg');
+    const button = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      message.style.display = 'none';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          message.textContent = 'Thank you! Your enquiry has been sent successfully.';
+          message.style.display = 'block';
+          form.reset();
+        } else {
+          message.textContent = 'Sorry, your enquiry could not be sent. Please try again.';
+          message.style.display = 'block';
+        }
+      } catch (error) {
+        message.textContent = 'Connection error. Please check your internet and try again.';
+        message.style.display = 'block';
+      }
+
+      button.disabled = false;
+      button.textContent = 'Send Enquiry ↗';
+    });
+  </script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
