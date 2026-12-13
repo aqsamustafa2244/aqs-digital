@@ -13,7 +13,9 @@ const nav = (label, href, children, folder) => `<div class="navdrop"><div class=
 const header = `
 <div class="topline">SEO strategy built around how people search today</div>
 <header class="nav wrap">
-  <a class="brand" href="${base}index.html"><span class="brandmark">A</span><span>Aqs Digital</span></a>
+  <a class="brand" href="${base}index.html">
+  <img src="${base}assets/aqs-logo-cropped.png" alt="Aqs Digital" style="height:48px;width:auto;display:block;">
+</a>
   <button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
   <nav class="navlinks" aria-label="Main navigation">
     <a class="${currentFile === "index.html" ? "active" : ""}" href="${base}index.html">Home</a>
@@ -25,7 +27,9 @@ const header = `
   </nav>
   <a class="navcta" href="${base}contact.html">Let's talk ↗</a>
 </header>`;
-const footer = `<footer class="footer"><div class="wrap"><div class="footgrid"><div><a class="brand" href="${base}index.html"><span class="brandmark">A</span><span>Aqs Digital</span></a><p>Clear, thoughtful SEO for websites that want to be found by the right people.</p></div><div><div class="eyebrow">Explore</div><div class="footlinks"><a href="${base}about.html">About</a><a href="${base}services.html">Services</a><a href="${base}projects.html">Projects</a><a href="${base}insights.html">Insights</a></div></div><div><div class="eyebrow">Get in touch</div><div class="footlinks"><a href="${base}contact.html">Start a conversation ↗</a><span>Pakistan · Working remotely</span></div></div></div><div class="copyright"><span>© <span id="year"></span> Aqs Digital</span><span>Built with clarity, not clutter.</span></div></div></footer>`;
+const footer = `<footer class="footer"><div class="wrap"><div class="footgrid"><div><a class="brand" href="${base}index.html">
+  <img src="${base}assets/aqs-logo-cropped.png" alt="Aqs Digital" style="height:48px;width:auto;display:block;">
+</a><p>Clear, thoughtful SEO for websites that want to be found by the right people.</p></div><div><div class="eyebrow">Explore</div><div class="footlinks"><a href="${base}about.html">About</a><a href="${base}services.html">Services</a><a href="${base}projects.html">Projects</a><a href="${base}insights.html">Insights</a></div></div><div><div class="eyebrow">Get in touch</div><div class="footlinks"><a href="${base}contact.html">Start a conversation ↗</a><span>Pakistan · Working remotely</span></div></div></div><div class="copyright"><span>© <span id="year"></span> Aqs Digital</span><span>Built with clarity, not clutter.</span></div></div></footer>`;
 document.getElementById("site-header").innerHTML = header;
 document.getElementById("site-footer").innerHTML = footer;
 const menuButton = document.querySelector(".menu");
